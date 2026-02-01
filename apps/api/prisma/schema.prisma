@@ -1,0 +1,73 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  user_id           String   @id
+  tenant_id         String
+  time_zone         String
+  preferences       String   // JSON string
+  connected_sources String   // JSON string: Source[]
+}
+
+model Thread {
+  thread_id        String   @id
+  sources          String   // JSON string: Source[]
+  title            String
+  last_activity_at DateTime
+  thread_type      String   // ThreadType
+  summary          String?
+  
+  participants     String   // JSON string: Participant[]
+  
+  messages         Message[]
+  priority_score   PriorityScore?
+  state            ThreadState?
+  
+  // Mutable state (previously in Map/Set)
+  snoozed_until    DateTime?
+  is_done          Boolean  @default(false)
+}
+
+model Message {
+  message_id          String   @id @default(uuid())
+  source              String
+  external_id         String
+  thread_id           String
+  thread              Thread   @relation(fields: [thread_id], references: [thread_id], onDelete: Cascade)
+  sent_at             DateTime
+  from_participant_id String
+  to_participant_ids  String   // JSON string: string[]
+  cc_participant_ids  String?  // JSON string: string[]
+  text_body           String
+  subject             String?
+  preview             String?
+}
+
+model PriorityScore {
+  thread_id   String   @id
+  thread      Thread   @relation(fields: [thread_id], references: [thread_id], onDelete: Cascade)
+  tier        String   // PriorityTier
+  bucket      String   // Bucket
+  score       Int
+  reasons     String   // JSON string: string[]
+  confidence  Float
+  computed_at DateTime
+}
+
+model ThreadState {
+  thread_id             String   @id
+  thread                Thread   @relation(fields: [thread_id], references: [thread_id], onDelete: Cascade)
+  status                String   // ThreadStatus
+  last_decision_summary String?
+  open_questions        String?  // JSON string: string[]
+  last_updated_at       DateTime
+}

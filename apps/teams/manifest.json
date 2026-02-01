@@ -1,0 +1,59 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.15/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.15",
+    "version": "1.0.0",
+    "id": "e91b151e-6577-44c1-9020-c57d76200000",
+    "packageName": "com.pluto.agent",
+    "developer": {
+        "name": "Pluto Team",
+        "websiteUrl": "https://pluto.ai",
+        "privacyUrl": "https://pluto.ai/privacy",
+        "termsOfUseUrl": "https://pluto.ai/terms"
+    },
+    "icons": {
+        "color": "color.png",
+        "outline": "outline.png"
+    },
+    "name": {
+        "short": "Pluto",
+        "full": "Pluto Execution Engine"
+    },
+    "description": {
+        "short": "AI Priority & Execution Assistant",
+        "full": "Pluto helps you focus on what matters. It ingests your Outlook, Teams, and WhatsApp conversations, scores them by importance, and helps you take action (Reply, Delegate, Snooze) directly from Teams."
+    },
+    "accentColor": "#0F172A",
+    "staticTabs": [
+        {
+            "entityId": "focusBoard",
+            "name": "Focus Board",
+            "contentUrl": "https://your-domain.com/index.html",
+            "websiteUrl": "https://your-domain.com",
+            "scopes": [
+                "personal"
+            ]
+        }
+    ],
+    "bots": [
+        {
+            "botId": "YOUR_AZURE_BOT_ID",
+            "scopes": [
+                "personal"
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false
+        }
+    ],
+    "permissions": [
+        "identity",
+        "messageTeamMembers"
+    ],
+    "validDomains": [
+        "your-domain.com",
+        "*.ngrok.io"
+    ],
+    "webApplicationInfo": {
+        "id": "YOUR_AZURE_APP_ID",
+        "resource": "api://your-domain.com/YOUR_AZURE_APP_ID"
+    }
+}
