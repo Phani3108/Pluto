@@ -15,6 +15,8 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Pluto",
   description: "AI Priority & Action Intelligence",
+  authors: [{ name: "Phani Marupaka", url: "https://linkedin.com/in/phani-marupaka" }],
+  creator: "Phani Marupaka",
 };
 
 export default function RootLayout({
@@ -25,9 +27,22 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased flex min-h-screen flex-col`}
       >
-        {children}
+        <div className="flex-1">{children}</div>
+        <footer className="py-4 text-center text-xs text-muted-foreground">
+          Created & developed by{" "}
+          <a
+            href="https://linkedin.com/in/phani-marupaka"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline hover:text-foreground"
+          >
+            Phani Marupaka
+          </a>
+          {" · "}
+          © {new Date().getFullYear()} Phani Marupaka
+        </footer>
       </body>
     </html>
   );

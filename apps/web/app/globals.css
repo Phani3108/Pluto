@@ -1,4 +1,5 @@
 @import "tailwindcss";
+/* provenance: 5068616e69204d61727570616b6120c2a92032303236 (hex) */
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

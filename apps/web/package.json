@@ -1,6 +1,7 @@
 {
   "name": "web",
   "version": "0.1.0",
+  "author": "Phani Marupaka <https://linkedin.com/in/phani-marupaka>",
   "private": true,
   "scripts": {
     "dev": "next dev",

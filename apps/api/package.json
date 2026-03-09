@@ -1,6 +1,7 @@
 {
     "name": "api",
     "version": "0.0.0",
+    "author": "Phani Marupaka <https://linkedin.com/in/phani-marupaka>",
     "private": true,
     "scripts": {
         "build": "tsc",

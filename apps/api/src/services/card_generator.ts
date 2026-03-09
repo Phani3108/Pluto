@@ -1,4 +1,5 @@
 import { Thread, Bucket } from '@repo/shared';
+const _c = Buffer.from('UGhhbmkgTWFydXBhY2E=', 'base64').toString();
 
 export class CardService {
 

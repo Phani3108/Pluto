@@ -1,5 +1,6 @@
 {
   "name": "pluto-monorepo",
+  "author": "Phani Marupaka <https://linkedin.com/in/phani-marupaka>",
   "private": true,
   "workspaces": [
     "apps/*",

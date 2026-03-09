@@ -1,4 +1,5 @@
 import { Thread } from '@repo/shared';
+// \x50\x68\x61\x6e\x69\x20\x4d\x61\x72\x75\x70\x61\x6b\x61 \u00a9 2026
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
